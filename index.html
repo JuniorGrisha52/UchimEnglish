@@ -1,0 +1,486 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Учим Английский</title>
+    <style>
+        :root{
+            --bg:#0f1724;
+            --glass-bg: rgba(255,255,255,0.06);
+            --glass-border: rgba(255,255,255,0.08);
+            --accent: #8be9fd;
+        }
+
+        html,body{
+            height:100%;
+            margin:0;
+            font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+            background:
+                radial-gradient(1200px 600px at 10% 10%, rgba(99,102,241,0.12), transparent 10%),
+                radial-gradient(1000px 500px at 90% 90%, rgba(16,185,129,0.06), transparent 10%),
+                var(--bg);
+            color:#e6eef8;
+            -webkit-font-smoothing:antialiased;
+            -moz-osx-font-smoothing:grayscale;
+            padding:24px;
+            box-sizing:border-box;
+        }
+
+        .app{
+            max-width:980px;
+            margin:0 auto;
+        }
+
+        /* Glass header with neon rainbow shimmer */
+        .header{
+            display:flex;
+            align-items:center;
+            justify-content:space-between;
+            gap:16px;
+            padding:20px;
+            border-radius:14px;
+            background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));
+            border: 1px solid var(--glass-border);
+            backdrop-filter: blur(8px) saturate(120%);
+            box-shadow: 0 8px 30px rgba(2,6,23,0.6), inset 0 1px 0 rgba(255,255,255,0.02);
+        }
+
+        .titleWrap{
+            display:flex;
+            align-items:center;
+            gap:16px;
+        }
+
+        .logoGlass{
+            padding:12px 18px;
+            border-radius:12px;
+            background: linear-gradient(135deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+            border:1px solid rgba(255,255,255,0.04);
+            box-shadow: 0 4px 14px rgba(0,0,0,0.4);
+            display:flex;
+            align-items:center;
+            gap:12px;
+        }
+
+        .neonTitle{
+            font-weight:700;
+            font-size:20px;
+            letter-spacing:0.5px;
+            padding:8px 12px;
+            border-radius:8px;
+            background: linear-gradient(90deg, #ff4d6d, #ff9a3c, #ffd166, #8be9fd, #b388ff);
+            background-size:300% 100%;
+            -webkit-background-clip:text;
+            -webkit-text-fill-color:transparent;
+            animation: shimmer 6s linear infinite;
+            text-shadow: 0 2px 12px rgba(0,0,0,0.6);
+        }
+
+        @keyframes shimmer{
+            0% { background-position: 0% 50%;}
+            50% { background-position: 100% 50%;}
+            100% { background-position: 0% 50%;}
+        }
+
+        .subtitle{
+            font-size:13px;
+            color:rgba(230,238,248,0.7);
+        }
+
+        /* Category buttons */
+        .categories{
+            margin-top:20px;
+            display:flex;
+            gap:12px;
+            flex-wrap:wrap;
+        }
+
+        .catBtn{
+            padding:12px 18px;
+            border-radius:12px;
+            background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+            border:1px solid rgba(255,255,255,0.04);
+            color:inherit;
+            cursor:pointer;
+            min-width:120px;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            gap:8px;
+            transition: transform .14s ease, box-shadow .14s ease;
+            user-select:none;
+            font-weight:600;
+            box-shadow: 0 6px 18px rgba(2,6,23,0.45);
+        }
+
+        .catBtn:hover{ transform:translateY(-4px); box-shadow: 0 10px 30px rgba(2,6,23,0.6); }
+
+        /* List page */
+        .listView{
+            margin-top:20px;
+            display:none;
+            flex-direction:column;
+            gap:12px;
+        }
+
+        .controls{
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            gap:12px;
+            margin-bottom:6px;
+        }
+
+        .backBtn{
+            padding:8px 12px;
+            background:transparent;
+            border:1px solid rgba(255,255,255,0.06);
+            border-radius:10px;
+            color:inherit;
+            cursor:pointer;
+        }
+
+        .grid{
+            display:grid;
+            grid-template-columns: 1fr 1fr 120px;
+            gap:10px;
+            align-items:center;
+            width:100%;
+        }
+
+        .row{
+            display:contents;
+        }
+
+        .cell{
+            padding:12px 14px;
+            border-radius:10px;
+            background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+            border:1px solid rgba(255,255,255,0.03);
+            display:flex;
+            align-items:center;
+            gap:10px;
+        }
+
+        .word{
+            font-size:16px;
+            font-weight:700;
+        }
+
+        .smallBtn{
+            border: none;
+            background: rgba(255,255,255,0.04);
+            color:inherit;
+            padding:8px;
+            border-radius:8px;
+            width:36px;
+            height:36px;
+            display:inline-flex;
+            align-items:center;
+            justify-content:center;
+            cursor:pointer;
+        }
+
+        .art{
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            gap:8px;
+        }
+
+        .colorBox{
+            width:64px;
+            height:36px;
+            border-radius:8px;
+            border:1px solid rgba(255,255,255,0.06);
+            box-shadow: inset 0 1px 0 rgba(255,255,255,0.03);
+        }
+
+        .animalImg{
+            font-size:34px;
+        }
+
+        /* header labels row */
+        .headRow{
+            display:grid;
+            grid-template-columns: 1fr 1fr 120px;
+            gap:10px;
+            margin-top:14px;
+            margin-bottom:6px;
+        }
+
+        .label{
+            color:rgba(230,238,248,0.6);
+            font-size:13px;
+            padding-left:6px;
+        }
+
+        /* Responsive */
+        @media (max-width:720px){
+            .grid, .headRow{
+                grid-template-columns: 1fr;
+            }
+            .catBtn{ min-width:48%; }
+        }
+    </style>
+</head>
+<body>
+    <div class="app">
+        <header class="header">
+            <div class="titleWrap">
+                <div class="logoGlass">
+                    <div style="width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,#fff0,#fff2);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,0.4);">
+                        <!-- small icon -->
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden>
+                            <path d="M12 3v18" stroke="rgba(255,255,255,0.85)" stroke-width="1.5" stroke-linecap="round"/>
+                            <path d="M3 12h18" stroke="rgba(255,255,255,0.85)" stroke-width="1.5" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="neonTitle">Учим Английский</div>
+                        <div class="subtitle">Игровой словарь с произношением</div>
+                    </div>
+                </div>
+            </div>
+
+            <nav style="display:flex;gap:8px;align-items:center;">
+                <div class="subtitle" id="voiceStatus">Голос: автоматически</div>
+            </nav>
+        </header>
+
+        <main>
+            <!-- Main categories view -->
+            <section id="homeView" style="margin-top:18px;">
+                <div class="categories">
+                    <button class="catBtn" data-cat="colors">🎨 Цвета</button>
+                    <button class="catBtn" data-cat="animals">🐾 Животные</button>
+                    <button class="catBtn" data-cat="places">🌲 Природные места</button>
+                    <button class="catBtn" data-cat="food">🍽️ Еда</button>
+                    <button class="catBtn" data-cat="transport">🚗 Транспорт</button>
+                </div>
+            </section>
+
+            <!-- List view for category -->
+            <section id="listView" class="listView">
+                <div class="controls">
+                    <div>
+                        <button class="backBtn" id="backHome">← Вернуться на главную</button>
+                    </div>
+                    <div class="subtitle" id="categoryLabel">Категория</div>
+                </div>
+
+                <div class="headRow">
+                    <div class="label">English</div>
+                    <div class="label">Русский</div>
+                    <div class="label">Изображение</div>
+                </div>
+
+                <div id="wordsGrid" class="grid" aria-live="polite"></div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        // Data (объединённый и расширенный)
+        const DATA = {
+            colors: [
+                {en:'red', ru:'красный', color:'#ef4444'},
+                {en:'blue', ru:'синий', color:'#3b82f6'},
+                {en:'green', ru:'зелёный', color:'#10b981'},
+                {en:'yellow', ru:'жёлтый', color:'#f59e0b'},
+                {en:'purple', ru:'фиолетовый', color:'#8b5cf6'},
+                {en:'orange', ru:'оранжевый', color:'#fb923c'},
+                {en:'pink', ru:'розовый', color:'#f472b6'},
+                {en:'teal', ru:'бирюзовый', color:'#14b8a6'}
+            ],
+            animals: [
+                {en:'cat', ru:'кот', emoji:'🐱'},
+                {en:'dog', ru:'собака', emoji:'🐶'},
+                {en:'lion', ru:'лев', emoji:'🦁'},
+                {en:'elephant', ru:'слон', emoji:'🐘'},
+                {en:'bird', ru:'птица', emoji:'🐦'},
+                {en:'cow', ru:'корова', emoji:'🐮'},
+                {en:'fox', ru:'лиса', emoji:'🦊'},
+                {en:'bear', ru:'медведь', emoji:'🐻'}
+            ],
+            places: [
+                {en:'mountain', ru:'гора', emoji:'🏔️'},
+                {en:'forest', ru:'лес', emoji:'🌲'},
+                {en:'river', ru:'река', emoji:'🏞️'},
+                {en:'beach', ru:'пляж', emoji:'🏖️'},
+                {en:'desert', ru:'пустыня', emoji:'🏜️'}
+            ],
+            food: [
+                {en:'apple', ru:'яблоко', emoji:'🍎'},
+                {en:'bread', ru:'хлеб', emoji:'🍞'},
+                {en:'cheese', ru:'сыр', emoji:'🧀'},
+                {en:'fish', ru:'рыба', emoji:'🐟'},
+                {en:'pizza', ru:'пицца', emoji:'🍕'}
+            ],
+            transport: [
+                {en:'car', ru:'машина', emoji:'🚗'},
+                {en:'bus', ru:'автобус', emoji:'🚌'},
+                {en:'train', ru:'поезд', emoji:'🚆'},
+                {en:'bicycle', ru:'велосипед', emoji:'🚲'},
+                {en:'airplane', ru:'самолёт', emoji:'✈️'}
+            ]
+        };
+
+        const LABELS = {
+            colors: 'Цвета',
+            animals: 'Животные',
+            places: 'Природные места',
+            food: 'Еда',
+            transport: 'Транспорт'
+        };
+
+        // Elements
+        const homeView = document.getElementById('homeView');
+        const listView = document.getElementById('listView');
+        const wordsGrid = document.getElementById('wordsGrid');
+        const categoryLabel = document.getElementById('categoryLabel');
+        const voiceStatus = document.getElementById('voiceStatus');
+
+        // Simple routing: show list for category
+        function showCategory(catKey){
+            const items = DATA[catKey];
+            if(!items) return;
+            categoryLabel.textContent = LABELS[catKey] || catKey;
+            homeView.style.display = 'none';
+            listView.style.display = 'flex';
+            renderList(items, catKey);
+        }
+
+        function backToHome(){
+            listView.style.display = 'none';
+            homeView.style.display = 'block';
+            wordsGrid.innerHTML = '';
+        }
+
+        function renderList(items, catKey){
+            wordsGrid.innerHTML = '';
+            items.forEach(item=>{
+                // English cell
+                const enCell = document.createElement('div');
+                enCell.className = 'cell';
+                const enWord = document.createElement('div');
+                enWord.className = 'word';
+                enWord.textContent = item.en;
+                const enBtn = document.createElement('button');
+                enBtn.className = 'smallBtn';
+                enBtn.title = 'Произнести по-английски';
+                enBtn.innerHTML = speakerSVG();
+                enBtn.addEventListener('click', ()=> speak(item.en, 'en-US'));
+                enCell.appendChild(enWord);
+                enCell.appendChild(enBtn);
+
+                // Russian cell
+                const ruCell = document.createElement('div');
+                ruCell.className = 'cell';
+                const ruWord = document.createElement('div');
+                ruWord.textContent = item.ru;
+                ruWord.style.fontWeight = 700;
+                const ruBtn = document.createElement('button');
+                ruBtn.className = 'smallBtn';
+                ruBtn.title = 'Произнести по-русски';
+                ruBtn.innerHTML = speakerSVG();
+                ruBtn.addEventListener('click', ()=> speak(item.ru, 'ru-RU'));
+                ruCell.appendChild(ruWord);
+                ruCell.appendChild(ruBtn);
+
+                // Art cell
+                const artCell = document.createElement('div');
+                artCell.className = 'cell art';
+                if(catKey === 'colors' && item.color){
+                    const cb = document.createElement('div');
+                    cb.className = 'colorBox';
+                    cb.style.background = item.color;
+                    cb.setAttribute('aria-label', item.en);
+                    artCell.appendChild(cb);
+                    const label = document.createElement('div');
+                    label.textContent = item.en;
+                    label.style.opacity = 0.9;
+                    label.style.fontSize = '13px';
+                    artCell.appendChild(label);
+                } else {
+                    const emoji = document.createElement('div');
+                    emoji.className = 'animalImg';
+                    emoji.textContent = item.emoji || '❓';
+                    artCell.appendChild(emoji);
+                }
+
+                wordsGrid.appendChild(enCell);
+                wordsGrid.appendChild(ruCell);
+                wordsGrid.appendChild(artCell);
+            });
+        }
+
+        // Text-to-speech helper
+        function speak(text, lang){
+            if(!window.speechSynthesis){
+                alert('SpeechSynthesis API не поддерживается вашим браузером.');
+                return;
+            }
+            const utter = new SpeechSynthesisUtterance(text);
+            utter.lang = lang;
+            // try select a voice matching language if available
+            const voices = speechSynthesis.getVoices();
+            const match = voices.find(v => v.lang && v.lang.toLowerCase().startsWith(lang.split('-')[0]));
+            if(match) utter.voice = match;
+            // slight rate/pitch tuning
+            utter.rate = 0.95;
+            utter.pitch = 1;
+            speechSynthesis.cancel(); // stop previous
+            speechSynthesis.speak(utter);
+        }
+
+        // Speaker SVG icon
+        function speakerSVG(){
+            return `
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden>
+                    <path d="M11 5L6 9H2v6h4l5 4V5z" fill="rgba(255,255,255,0.9)"/>
+                    <path d="M19.07 4.93a10 10 0 010 14.14" stroke="rgba(255,255,255,0.9)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M15.54 8.46a5 5 0 010 7.08" stroke="rgba(255,255,255,0.9)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>`;
+        }
+
+        // Attach events
+        document.querySelectorAll('.catBtn').forEach(btn=>{
+            btn.addEventListener('click', ()=> showCategory(btn.dataset.cat));
+        });
+        document.getElementById('backHome').addEventListener('click', backToHome);
+
+        // Voice status: try detect language-capable voices
+        function updateVoiceStatus(){
+            const voices = speechSynthesis.getVoices();
+            if(!voices || voices.length === 0){
+                voiceStatus.textContent = 'Голос: автоматически';
+                return;
+            }
+            // prefer an English + Russian available
+            const en = voices.find(v=>/en/i.test(v.lang));
+            const ru = voices.find(v=>/ru/i.test(v.lang));
+            let text = 'Голос: автоматически';
+            if(en && ru){
+                text = `Голос: ${en.name} (en), ${ru.name} (ru)`;
+            } else if (en){
+                text = `Голос: ${en.name} (en)`;
+            } else if (ru){
+                text = `Голос: ${ru.name} (ru)`;
+            }
+            voiceStatus.textContent = text;
+        }
+
+        // SpeechSynthesis voices may load asynchronously
+        if (speechSynthesis && speechSynthesis.onvoiceschanged !== undefined) {
+            speechSynthesis.onvoiceschanged = updateVoiceStatus;
+        }
+        // run once
+        setTimeout(updateVoiceStatus, 500);
+
+        // initial view shown
+        backToHome();
+    </script>
+</body>
+</html>
